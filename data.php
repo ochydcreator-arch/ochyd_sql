@@ -1,4 +1,8 @@
 <?php
+// Nama : Abdul Rosyid Al Khoerum
+// NIM  : 250302002
+// Kelas: TI - 2A
+
     //melakukan tes koneksi dengan database menggunakan query 
     require_once "koneksi.php";
 
