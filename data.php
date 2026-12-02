@@ -2,7 +2,6 @@
 // Nama : Abdul Rosyid Al Khoerum
 // NIM  : 250302002
 // Kelas: TI - 2A
-
     //melakukan tes koneksi dengan database menggunakan query 
     require_once "koneksi.php";
 
@@ -19,12 +18,26 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Document</title>
+    <style>
+        table ,td ,th {
+            border: 1px solid #0f6387;
+            border-collapse: collapse;
+            margin-top: 15px;
+        }
+        th, td {
+            padding: 10px 12px;
+            text-align: center;
+        }
+    </style>
 </head>
 <body>
     <p>Jumlah Data : <?php echo $jumlah ?> </p>
+    <button>
+        <a href="form_anggota.php">Kembali Ke Form</a><br>
+    </button>
     <table>
         <tr>
-            <th>NO</th><th>No Aggota</th><th>Nama Lengkap</th><th>Email</th><th>NO HP</th><th>Jenis Anggota</th><th>Alamat</th>
+            <th>NO</th><th>No Aggota</th><th>Nama Lengkap</th><th>Email</th><th>NO HP</th><th>Jenis Anggota</th><th>Alamat</th><th>Aksi</th>
         </tr>
         <?php $no = 1; while ($baris = mysqli_fetch_assoc($hasil)) { ?>
         <tr>
@@ -36,8 +49,12 @@
             <td><?php echo htmlspecialchars($baris["jenis_anggota"]); ?></td>
             <td><?php echo htmlspecialchars($baris["alamat"]); ?></td>
             <td>
-                <a href="detail.php?id=<?php echo (int) $baris["id"]; ?>">Detail</a>
-                <form class="inline" action="hapus.php" method="post" onsubmit="return confirm('Yakin ingin menghapus data ini ?');">
+                
+                <a href="edit_anggota.php?id=<?php echo (int) $baris['id']; ?>">
+                    Edit
+                </a>
+                <form class="inline" action="hapus_anggota.php" method="post" 
+                onsubmit="return confirm('Yakin ingin menghapus data ini ?');">
                     <input type="hidden" name="id" value="<?php echo (int) $baris["id"]; ?>">
                     <button type="submit">Hapus</button>
                 </form>
@@ -45,5 +62,6 @@
         </tr>
         <?php } ?> 
     </table>
+    <?php mysqli_free_result($hasil); ?>
 </body>
 </html>

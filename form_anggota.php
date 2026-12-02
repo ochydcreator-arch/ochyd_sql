@@ -23,6 +23,9 @@ $status = isset($_GET["status"]) ? $_GET["status"] : "";
 </head>
 <body>
     <h1>Pendaftaran Anggota Perpustakaan</h1>
+    <button>
+        <a href="data.php">Lihat Data Anggota</a>
+    </button><br>
 
     <?php if ($status === "sukses") { ?>
     <p class="sukses">Data anggota berhasil disimpan.</p>
@@ -52,7 +55,7 @@ $status = isset($_GET["status"]) ? $_GET["status"] : "";
         <label for="alamat">Alamat</label>
         <textarea id="alamat" name="alamat" rows="4" placeholder="masukan alamat anda disini."></textarea><br>
 
-        <button type="submit">Simpan</button>
+        <button type="submit">Simpan</button>       <button type="reset">Reset</button>
     </form>
 </body>
 </html>
